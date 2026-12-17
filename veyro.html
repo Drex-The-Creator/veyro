@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Veyro</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      background: #000;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+    button, input { font: inherit; }
+    .screen {
+      width: min(100% - 32px, 300px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .wordmark {
+      color: #fff;
+      background: none;
+      border: 0;
+      padding: 8px;
+      font-size: 34px;
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      cursor: pointer;
+    }
+    .wordmark:focus-visible, .link:focus-visible, input:focus-visible {
+      outline: 1px solid #aaa;
+      outline-offset: 3px;
+    }
+    .auth {
+      width: 230px;
+      margin-top: 22px;
+      display: none;
+    }
+    .auth.visible { display: block; }
+    .fields { display: grid; gap: 7px; }
+    input {
+      width: 100%;
+      height: 34px;
+      border: 1px solid #d7d7d7;
+      border-radius: 0;
+      background: #fff;
+      color: #111;
+      padding: 0 9px;
+      font-size: 13px;
+    }
+    input::placeholder { color: #888; opacity: 1; }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 11px;
+    }
+    .link {
+      border: 0;
+      padding: 2px 0;
+      background: none;
+      color: #ddd;
+      cursor: pointer;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .link:hover { color: #fff; text-decoration: underline; }
+    .status {
+      min-height: 16px;
+      margin: 12px 0 0;
+      color: #999;
+      font-size: 11px;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .mode { display: none; }
+    .mode.visible { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .auth { animation: appear 180ms ease-out; }
+      @keyframes appear {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <button class="wordmark" id="wordmark" type="button" aria-expanded="false" aria-controls="auth">Veyro</button>
+
+    <section class="auth" id="auth" aria-label="Account">
+      <form id="account-form">
+        <div class="fields">
+          <input id="username" name="username" type="text" placeholder="username"
+                 autocomplete="username" maxlength="24" required>
+          <input id="password" name="password" type="password" placeholder="password"
+                 autocomplete="current-password" minlength="8" required>
+        </div>
+        <div class="actions">
+          <button class="link" id="login" type="button">log in</button>
+          <button class="link" id="signup" type="button">sign up</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const wordmark = document.querySelector("#wordmark");
+    const auth = document.querySelector("#auth");
+    const status = document.querySelector("#status");
+    const username = document.querySelector("#username");
+    const password = document.querySelector("#password");
+
+    wordmark.addEventListener("click", () => {
+      auth.classList.add("visible");
+      wordmark.setAttribute("aria-expanded", "true");
+      username.focus();
+    });
+
+    function showSetupMessage(action) {
+      if (!username.value.trim() || !password.value) {
+        status.textContent = "Enter a username and password first.";
+        return;
+      }
+      status.textContent = "The " + action + " screen is ready. Account storage and live chat still need to be connected.";
+    }
+
+    document.querySelector("#login").addEventListener("click", () => showSetupMessage("login"));
+    document.querySelector("#signup").addEventListener("click", () => showSetupMessage("signup"));
+    document.querySelector("#account-form").addEventListener("submit", event => event.preventDefault());
+  </script>
+</body>
+</html>
