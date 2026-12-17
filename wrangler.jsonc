@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "veyro",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-10",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "veyro-db",
+    "database_id": "381016fd-7dc6-4852-ac23-c1356b4d5dc4"
+  }]
+}
